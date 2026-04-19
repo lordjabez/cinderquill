@@ -32,6 +32,7 @@ export default function NewTable() {
         quillkeeper,
         createdBy: auth.currentUser.uid,
         status: "lobby", // lobby | playing | completed
+        isThinking: false,
         createdAt: serverTimestamp(),
       });
 
@@ -92,7 +93,7 @@ export default function NewTable() {
               Chronicle Motif
             </label>
             <p className="font-ui" style={{ fontSize: "0.85rem", opacity: 0.6, marginBottom: "0.5rem", marginTop: 0 }}>
-              Tell {quillkeeper} the nature of this tale (e.g., "A grimdark investigation into an abandoned town focusing on claustrophobia.")
+              Tell {quillkeeper} the nature of this tale (e.g., &quot;A grimdark investigation into an abandoned town focusing on claustrophobia.&quot;)
             </p>
             <textarea 
               value={description}

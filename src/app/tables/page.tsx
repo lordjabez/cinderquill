@@ -6,7 +6,7 @@ import { collection, query, onSnapshot, orderBy } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
 export default function TablesHub() {
-  const [tables, setTables] = useState<any[]>([]);
+  const [tables, setTables] = useState<{ id: string; title?: string; description?: string; status?: string; quillkeeper?: string; [key: string]: unknown }[]>([]);
 
   useEffect(() => {
     const q = query(collection(db, "tables"), orderBy("createdAt", "desc"));
@@ -44,7 +44,7 @@ export default function TablesHub() {
                 </span>
               </div>
               <p className="font-ui" style={{ opacity: 0.8, lineHeight: 1.6, margin: 0 }}>
-                {table.description?.slice(0, 150)}{table.description?.length > 150 ? "..." : ""}
+                {table.description?.slice(0, 150)}{(table.description?.length || 0) > 150 ? "..." : ""}
               </p>
               <p className="font-game" style={{ fontSize: "0.85rem", opacity: 0.5, marginTop: "1rem" }}>
                 Chronicler: {table.quillkeeper || 'Ember'}

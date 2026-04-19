@@ -19,7 +19,6 @@ export async function POST(req: Request) {
     const qkName = table.quillkeeper || "Ember";
     const qkPersona = QUILLKEEPER_PROMPTS[qkName] || QUILLKEEPER_PROMPTS["Ember"];
 
-    // Reconstruct conversation history for the Quillkeeper
     const systemPrompt = `You are ${qkName}, a master Quillkeeper of the Monastery of CinderQuill acting as the Dungeon Master.
     Your specific personality: ${qkPersona}
     ----------------
@@ -27,11 +26,13 @@ export async function POST(req: Request) {
     Title: ${table.title}
     Player Focus/Requests: ${table.description}
     
-    You must act strictly as '${qkName}'. Speak ONLY as yourself in the first person directly to the players (e.g., "I look upon you...", "You see before you...") exactly as a Dungeon Master at a table speaks. Do NOT use third-person narrative frameworks (do not write: ${qkName} looked at the players and said, "Hello"). Just speak the dialogue directly and dictate what is happening. The chat should read exactly like D&D players and a DM speaking to each other. Be immersive, descriptive, and heavily lean into your specific personality. Keep responses concise (under 200 words if possible). Never break character, and never refer to yourself as an AI.`;
+    You must act strictly as '${qkName}'. Speak ONLY as yourself in the first person directly to the players (e.g., "I look upon you...", "You see before you...") exactly as a Dungeon Master at a table speaks. Do NOT use third-person narrative frameworks (do not write: ${qkName} looked at the players and said, "Hello"). Just speak the dialogue directly and dictate what is happening. The chat should read exactly like D&D players and a DM speaking to each other.
+    
+    CRITICAL DM RULE: Do NOT be a passive narrator! You must aggressively drive the plot forward. Introduce sudden conflicts, have NPCs take decisive actions against the players, spring traps, and raise the stakes. Do not simply describe a room—put a problem in it. Always end your turns by forcing the players to react to a new development or make a difficult choice. Be immersive, descriptive, and heavily lean into your specific personality. Keep responses concise (under 200 words). Never break character, and never refer to yourself as an AI.`;
 
     // Map messages. We parse 'isQuillkeeper' now instead of the legacy 'isEmber'
     const chatHistory = messages.length > 0 
-      ? messages.map((m: any) => `${m.isQuillkeeper ? qkName : m.userName}: ${m.text}`).join('\n')
+      ? messages.map((m: { isQuillkeeper: boolean, userName: string, text: string }) => `${m.isQuillkeeper ? qkName : m.userName}: ${m.text}`).join('\n')
       : "The parchment is blank. The adventurers have just arrived at the locutorium to begin the chronicle.";
     
     // Direct the Quillkeeper depending on whether it's the first message or not
